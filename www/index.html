@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Úkolník</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 min-h-screen">
+
+<div class="max-w-xl mx-auto px-6 py-12">
+
+    <!-- Header -->
+    <header class="mb-10 animate__animated animate__fadeInDown">
+        <h1 class="text-3xl font-semibold tracking-tight">
+            Jednoduchý úkolník
+        </h1>
+        <p class="text-slate-400 mt-2">
+            Bez účtů. Bez hesel. Okamžitě připravený.
+        </p>
+    </header>
+
+    <!-- Card -->
+    <section class="bg-slate-800/70 backdrop-blur rounded-2xl shadow-xl p-6 animate__animated animate__fadeIn">
+
+        <!-- Word -->
+        <div class="mb-6">
+            <label class="block text-sm text-slate-300 mb-1">
+                Tvůj přístupový kód
+            </label>
+            <input
+                    id="word"
+                    maxlength="4"
+                    placeholder="např. kava"
+                    class="w-full rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+            <p class="text-xs text-slate-400 mt-2">
+                Čtyři písmena bez diakritiky. Funguje jako klíč k tvým úkolům.
+            </p>
+        </div>
+
+        <!-- Add todo -->
+        <div class="flex gap-3 mb-6">
+            <input
+                    id="newTodo"
+                    placeholder="Napsat nový úkol…"
+                    class="flex-1 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+            <button
+                    onclick="addTodo()"
+                    class="rounded-lg px-5 py-3 bg-blue-600 hover:bg-blue-500 transition font-medium"
+            >
+                Přidat
+            </button>
+        </div>
+
+        <!-- List -->
+        <ul id="list" class="space-y-3"></ul>
+    </section>
+
+    <!-- Explanation -->
+    <section class="mt-10 text-sm text-slate-400 leading-relaxed animate__animated animate__fadeInUp">
+        <h2 class="text-slate-200 font-medium mb-2">
+            Jak to funguje?
+        </h2>
+
+        <p class="mb-2">
+            Tento úkolník nepoužívá účty ani hesla. Místo toho zadáš
+            <strong class="text-slate-200">libovolné čtyřpísmenné slovo</strong>,
+            které funguje jako klíč k tvému seznamu.
+        </p>
+
+        <p class="mb-2">
+            Když použiješ stejné slovo znovu (třeba z jiného zařízení),
+            zobrazí se ti stejné úkoly. Nové slovo znamená nový, prázdný seznam.
+        </p>
+
+        <p>
+            Úkoly se ukládají automaticky na server. Nic se neinstaluje,
+            nic se nehlásí, prostě to funguje.
+        </p>
+    </section>
+
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
